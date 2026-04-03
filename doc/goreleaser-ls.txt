@@ -1,0 +1,69 @@
+*goreleaser-ls.txt*  Language server for .goreleaser.yml files
+
+==============================================================================
+INTRODUCTION                                              *goreleaser-ls*
+
+goreleaser-ls.nvim provides LSP support for GoReleaser configuration files.
+
+Features:
+- Hover documentation for all goreleaser keys
+- Context-aware completion (keys, template variables)
+- Diagnostics (missing version, unknown keys, deprecated fields, template
+  validation, build ID cross-references)
+- Go-to-definition (build ID references)
+- Document symbols
+- Code actions (fix deprecated field names)
+
+==============================================================================
+INSTALLATION                                    *goreleaser-ls-install*
+
+Install the goreleaser-ls binary:
+>
+    go install github.com/owenrumney/goreleaser-ls/cmd/goreleaser-ls@latest
+<
+
+Using lazy.nvim:
+>lua
+    {
+      "owenrumney/goreleaser-ls.nvim",
+      ft = "yaml",
+      opts = {},
+    }
+<
+
+Using packer.nvim:
+>lua
+    use {
+      "owenrumney/goreleaser-ls.nvim",
+      config = function()
+        require("goreleaser-ls").setup()
+      end,
+    }
+<
+
+==============================================================================
+CONFIGURATION                                   *goreleaser-ls-config*
+
+Call `require("goreleaser-ls").setup(opts)` with an optional table:
+
+>lua
+    require("goreleaser-ls").setup({
+      -- Path to the goreleaser-ls binary.
+      cmd = { vim.fn.expand("~/go/bin/goreleaser-ls") },
+    })
+<
+
+Options:~
+
+  cmd           `string[]`  Command to start the server.
+                            Default: `{ "~/go/bin/goreleaser-ls" }`
+
+  filetypes     `string[]`  Filetypes to activate on.
+                            Default: `{ "yaml" }`
+
+  root_markers  `string[]`  Files used to detect the project root.
+                            Default: `{ ".goreleaser.yml", ".goreleaser.yaml",
+                                         "goreleaser.yml", "goreleaser.yaml" }`
+
+==============================================================================
+vim:tw=78:ft=help:norl:
